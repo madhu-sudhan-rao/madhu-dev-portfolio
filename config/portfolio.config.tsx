@@ -50,7 +50,7 @@ export const portfolioConfig: PortfolioConfig = {
     subtitle: "Building elite digital experiences",
     shortBio: "Frontend Engineer focused on building performant, visually polished, and accessible digital products.",
     longBio: "I specialize in architecting complex frontend systems, optimizing performance for enterprise-grade applications, and creating educational content for the developer community.",
-    email: "contact@madhu.dev",
+    email: "madhusudhanrao391@gmail.com",
     phone: "+91 7382036544",
     location: "Visakhapatnam, India",
     availability: "Available for Frontend Opportunities",
@@ -59,9 +59,9 @@ export const portfolioConfig: PortfolioConfig = {
     yearsOfExperience: "2+",
   },
   social: {
-    github: "https://github.com",
-    linkedin: "https://linkedin.com",
-    youtube: "https://youtube.com",
+    github: "https://github.com/madhu-sudhan-rao",
+    linkedin: "https://www.linkedin.com/in/madhu-sudhana-rao/",
+    youtube: "https://www.youtube.com/@madhu-sudhan-39",
     portfolio: "https://madhu.dev",
   },
   hero: {
@@ -69,7 +69,7 @@ export const portfolioConfig: PortfolioConfig = {
     roles: ["Web Developer", "Content Creator", "YouTuber"],
     description: "Frontend Engineer focused on building performant, visually polished, and accessible digital products. Creating content that helps developers master the craft of web engineering.",
     metrics: [
-      { label: "Years Experience", value: "2+" },
+      { label: "Years Experience", value: "3+" },
       { label: "Frontend Specialist", value: "React/Angular" },
       { label: "Active Projects", value: "10+" },
       { label: "Technical Creator", value: "Educational Content" },
