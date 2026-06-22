@@ -1,51 +1,85 @@
 "use client";
 
-import React from "react";
-import { GridBackground, AuroraBackground } from "@/components/ui/GridBackground";
+import React, { useState } from "react";
+import { GridBackground } from "@/components/ui/GridBackground";
 import { Hero } from "@/components/hero/Hero";
-import { SkillsSection } from "@/components/skills/SkillsSection";
 import { ExperienceSection } from "@/components/experience/ExperienceSection";
 import { ProjectSection } from "@/components/projects/ProjectSection";
-import { Magnetic } from "@/components/ui/Magnetic";
-import { ArrowRight } from "lucide-react";
+import { useBlogs } from "@/hooks/use-blogs";
+import { BookOpen, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export default function Home() {
+  const { blogs } = useBlogs();
+  const publishedBlogs = blogs
+    .filter((b) => b.status === "published")
+    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
   return (
-    <main className="relative min-h-screen bg-background text-foreground selection:bg-blue-500/30 overflow-x-hidden">
-      <AuroraBackground />
-      <GridBackground className="opacity-40" />
+    <main className="relative min-h-screen bg-background text-foreground selection:bg-blue-500/30">
+      <GridBackground className="opacity-10" />
       
-      {/* 1. Hero Section */}
+      {/* 1. Profile Section */}
       <Hero />
 
-      {/* 2. Skills Section */}
-      <SkillsSection />
-
-      {/* 3. Experience Section */}
+      {/* 2. Experience Section */}
       <ExperienceSection />
 
-      {/* 4. Projects Section */}
+      {/* 3. Projects Section */}
       <ProjectSection />
 
-      {/* 5. CTA Section */}
-      <section className="py-40 px-6 relative overflow-hidden">
-        <div className="absolute inset-0 aurora pointer-events-none" />
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <h2 className="text-[clamp(2.5rem,8vw,5rem)] md:text-7xl font-bold tracking-tighter mb-12 leading-[1.1]">
-            Let's build something <span className="text-blue-600 dark:text-blue-500 italic">extraordinary</span> together.
-          </h2>
-          <Magnetic strength={0.2}>
-            <Link href="/contact" className="inline-flex items-center gap-4 px-12 py-6 bg-primary text-background text-xl font-bold rounded-full hover:bg-blue-600 hover:text-white transition-all shadow-2xl active:scale-95">
-              Get in Touch <ArrowRight size={24} />
-            </Link>
-          </Magnetic>
+      {/* 4. Recent Writing (Blogs) Section */}
+      <section className="py-12">
+        <div className="flex items-center gap-3 mb-6 text-zinc-400 dark:text-zinc-500 text-xs font-bold uppercase tracking-[0.4em]">
+          <BookOpen size={14} />
+          <span>Writing</span>
         </div>
+
+        {publishedBlogs.length > 0 ? (
+          <div className="flex flex-col border-t border-zinc-200 dark:border-zinc-800">
+            {publishedBlogs.slice(0, 3).map((blog) => (
+              <div 
+                key={blog.id} 
+                className="py-4 border-b border-zinc-200 dark:border-zinc-800 last:border-b-0 flex flex-col md:flex-row md:items-baseline justify-between gap-2"
+              >
+                <div className="space-y-1">
+                  <Link 
+                    href={`/blog/${blog.slug}`}
+                    className="text-base font-bold text-foreground hover:text-zinc-600 dark:hover:text-zinc-300 hover:underline transition-all"
+                  >
+                    {blog.title}
+                  </Link>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400 line-clamp-1">
+                    {blog.excerpt}
+                  </p>
+                </div>
+                <div className="text-xs text-zinc-450 dark:text-zinc-500 whitespace-nowrap md:text-right shrink-0">
+                  {new Date(blog.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                </div>
+              </div>
+            ))}
+            
+            {publishedBlogs.length > 3 && (
+              <div className="pt-4">
+                <Link 
+                  href="/blog" 
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:text-foreground transition-colors group"
+                >
+                  Show all blogs <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="py-8 text-center text-sm text-zinc-500 dark:text-zinc-500 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-xl">
+            No articles published yet.
+          </div>
+        )}
       </section>
 
-      <footer className="py-12 px-6 border-t border-zinc-200 dark:border-white/5 text-center">
-        <p className="text-zinc-500 dark:text-zinc-600 text-[10px] font-bold uppercase tracking-[0.4em]">
-          © 2026 Madhu Sudhan • Engineered with Precision
+      <footer className="py-8 border-t border-zinc-200 dark:border-zinc-850/60 text-center">
+        <p className="text-zinc-500 dark:text-zinc-500 text-[10px] font-bold uppercase tracking-[0.4em]">
+          © {new Date().getFullYear()} Madhu Sudhan • Engineered with Precision
         </p>
       </footer>
     </main>

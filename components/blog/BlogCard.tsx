@@ -12,13 +12,13 @@ export const BlogCard = ({ blog, isAdmin, onEdit }: { blog: Blog; isAdmin?: bool
   return (
     <div className="group relative">
       <Link href={`/blog/${blog.slug}`}>
-        <SpotlightCard className="h-full border-zinc-200 dark:border-white/5 bg-zinc-500/5 dark:bg-white/[0.02] hover:bg-zinc-500/10 dark:hover:bg-white/[0.04] transition-colors p-0 overflow-hidden rounded-2xl flex flex-col">
+        <SpotlightCard className="h-full border-zinc-200 dark:border-white/5 bg-zinc-500/5 dark:bg-white/[0.02] p-0 overflow-hidden rounded-2xl flex flex-col">
           {blog.thumbnail && (
             <div className="relative aspect-[16/10] w-full overflow-hidden">
               <img
                 src={blog.thumbnail}
                 alt={blog.title}
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100"
+                className="h-full w-full object-cover transition-opacity duration-700 opacity-80 group-hover:opacity-100"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60" />
             </div>
@@ -78,7 +78,7 @@ export const BlogHero = ({ blog }: { blog: Blog }) => {
         <img
           src={blog.thumbnail}
           alt={blog.title}
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-60"
+          className="absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 opacity-60 group-hover:opacity-80"
         />
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />

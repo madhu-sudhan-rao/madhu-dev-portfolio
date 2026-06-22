@@ -73,11 +73,11 @@
       var(--accent),
       transparent 50%
     );
-    opacity: 0.1;
+    opacity: 0.03;
   }
   
   .dark .aurora {
-    opacity: 0.15;
+    opacity: 0.05;
   }
 
   .noise-overlay {

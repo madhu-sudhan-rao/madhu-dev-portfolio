@@ -65,40 +65,39 @@ export default function BlogPage() {
 
   return (
     <main className="relative min-h-screen bg-background text-foreground selection:bg-blue-500/30 overflow-x-hidden">
-      <AuroraBackground />
-      <Spotlight className="-top-40 left-0 md:left-60 md:-top-20" fill="var(--accent)" />
+      <GridBackground className="opacity-15" />
       
       {/* Navbar / Dock is now global in LayoutWrapper */}
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-40">
+      <div className="relative z-10 w-full pt-12 pb-20">
         {/* Header */}
-        <div className="flex flex-col gap-4 mb-20">
+        <div className="flex flex-col gap-3 mb-12">
           <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex items-center gap-2 text-blue-500 text-sm font-bold uppercase tracking-[0.3em]"
+            className="flex items-center gap-2 text-zinc-400 dark:text-zinc-500 text-xs font-bold uppercase tracking-[0.4em]"
           >
-            <BookOpen size={16} />
+            <BookOpen size={14} />
             <span>Journal & Insights</span>
           </m.div>
           
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <m.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="text-[clamp(3.5rem,10vw,6rem)] md:text-8xl font-bold tracking-tighter text-foreground leading-[0.9]"
+              className="text-[clamp(2rem,6vw,4rem)] md:text-5xl font-bold tracking-tighter text-foreground leading-tight"
             >
-              Writing.
+              Writing
             </m.h1>
             
             <m.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="max-w-md text-zinc-600 dark:text-zinc-400 text-lg leading-relaxed font-medium"
+              className="max-w-md text-zinc-650 dark:text-zinc-400 text-sm md:text-base leading-relaxed font-normal"
             >
-              Thoughts on software engineering, design systems, and the future of creative technology.
+              Thoughts on software engineering, architecture, performance optimization, and developer education.
             </m.p>
           </div>
         </div>
@@ -109,7 +108,7 @@ export default function BlogPage() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.3 }}
-            className="mb-24"
+            className="mb-12"
           >
             <BlogHero blog={featuredBlog} />
           </m.div>

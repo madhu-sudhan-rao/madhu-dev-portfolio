@@ -40,7 +40,7 @@ export const Dock = ({ onAddBlog }: { onAddBlog: () => void }) => {
 
   return (
     <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 max-w-[95vw]">
-      <div className="flex items-center gap-1 md:gap-2 px-3 md:px-4 py-2 md:py-3 glass rounded-full shadow-2xl">
+      <div className="flex items-center gap-1 md:gap-2 px-3 md:px-4 py-2 md:py-3 glass rounded-full shadow-2xl border border-zinc-200/50 dark:border-white/5 bg-white/70 dark:bg-black/70">
         {portfolioConfig.navigation.map((item, i) => {
           const isActive = pathname === item.href;
           const Icon = item.icon;
@@ -66,8 +66,8 @@ export const Dock = ({ onAddBlog }: { onAddBlog: () => void }) => {
                     window.dispatchEvent(new CustomEvent("open-command-palette"));
                   }}
                   className={cn(
-                    "relative z-10 flex h-10 w-10 items-center justify-center rounded-full transition-colors",
-                    "text-zinc-400 hover:text-white"
+                    "relative z-10 flex h-10 w-10 items-center justify-center rounded-full transition-colors cursor-pointer",
+                    "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
                   )}
                 >
                   <Icon size={20} />
@@ -77,7 +77,9 @@ export const Dock = ({ onAddBlog }: { onAddBlog: () => void }) => {
                   href={item.href}
                   className={cn(
                     "relative z-10 flex h-10 w-10 items-center justify-center rounded-full transition-colors",
-                    isActive ? "text-white" : "text-zinc-400 hover:text-white"
+                    isActive 
+                      ? "text-zinc-950 dark:text-white font-bold" 
+                      : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white"
                   )}
                 >
                   <Icon size={20} />
@@ -87,7 +89,7 @@ export const Dock = ({ onAddBlog }: { onAddBlog: () => void }) => {
               {hoveredIndex === i && (
                 <m.div
                   layoutId="hover-pill"
-                  className="absolute inset-0 z-0 rounded-full bg-white/10"
+                  className="absolute inset-0 z-0 rounded-full bg-zinc-500/10 dark:bg-white/10"
                   transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                 />
               )}

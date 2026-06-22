@@ -37,15 +37,12 @@ import { portfolioConfig } from "@/config/portfolio.config";
 
 
 const SkillItem = memo(({ skill }: { skill: any }) => (
-  <m.div
-    whileHover={{ y: -2 }}
-    transition={{ type: "spring", stiffness: 300, damping: 20 }}
+  <div
     className="flex items-center gap-3 px-3 md:px-4 py-2 md:py-2.5 glass rounded-xl border border-zinc-200 dark:border-white/5 hover:border-blue-500/30 hover:bg-white/[0.05] transition-all duration-300 group cursor-default"
   >
     <div className={cn(
-      "text-lg md:text-xl transition-all duration-500 group-hover:scale-110",
-      skill.color,
-      "group-hover:drop-shadow-[0_0_8px_currentColor]"
+      "text-lg md:text-xl transition-all duration-500",
+      skill.color
     )}>
       {skill.icon}
     </div>
@@ -53,15 +50,15 @@ const SkillItem = memo(({ skill }: { skill: any }) => (
       {skill.name}
     </span>
     <div className="h-1 w-1 rounded-full bg-blue-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-  </m.div>
+  </div>
 ));
 
 SkillItem.displayName = "SkillItem";
 
 export const SkillsSection = memo(() => {
   return (
-    <section id="skills" className="relative py-24 px-6">
-      <div className="max-w-5xl mx-auto">
+    <section id="skills" className="relative py-12">
+      <div className="w-full">
         {/* Section Header - Compact */}
         <div className="flex items-center gap-4 mb-16">
           <div className="h-px flex-1 bg-gradient-to-r from-transparent via-zinc-200 dark:via-white/5 to-transparent" />

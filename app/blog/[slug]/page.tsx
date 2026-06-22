@@ -67,17 +67,18 @@ export default function BlogDetail() {
 
   return (
     <main className="relative min-h-screen bg-background text-foreground selection:bg-blue-500/30">
+      <GridBackground className="opacity-15" />
       {/* Progress Bar */}
       <m.div
         className="fixed top-0 left-0 right-0 h-1 bg-blue-600 origin-left z-[100]"
         style={{ scaleX }}
       />
 
-      <div className="relative pt-32 pb-40 px-6 max-w-7xl mx-auto">
+      <div className="relative pt-12 pb-20 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
           
           {/* Sidebar / TOC */}
-          <aside className="hidden lg:block lg:col-span-3 sticky top-32 h-fit">
+          <aside className="hidden lg:block lg:col-span-3 sticky top-20 h-fit">
             <Link 
               href="/blog" 
               className="flex items-center gap-2 text-zinc-500 hover:text-white transition-colors mb-12 text-sm font-medium group"
@@ -191,8 +192,7 @@ export default function BlogDetail() {
                     const match = /language-(\w+)/.exec(className || "");
                     return !inline && match ? (
                       <div className="relative group my-12">
-                        <div className="absolute -inset-2 bg-gradient-to-r from-blue-500/20 to-purple-500/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
-                        <div className="relative glass rounded-xl overflow-hidden border border-zinc-200 dark:border-white/10">
+                        <div className="relative rounded-xl overflow-hidden border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-950">
                           <div className="flex items-center justify-between px-4 py-2 bg-zinc-500/5 dark:bg-white/5 border-b border-zinc-200 dark:border-white/10">
                             <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">{match[1]}</span>
                             <div className="flex gap-1.5">

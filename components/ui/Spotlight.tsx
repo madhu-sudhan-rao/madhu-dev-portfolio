@@ -64,41 +64,13 @@ export const SpotlightCard = ({
   children: React.ReactNode;
   className?: string;
 }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [opacity, setOpacity] = useState(0);
-
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    setMousePosition({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-  }, []);
-
-  const handleMouseEnter = () => setOpacity(1);
-  const handleMouseLeave = () => setOpacity(0);
-
   return (
     <div
-      ref={containerRef}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
       className={cn(
-        "relative overflow-hidden rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-500/5 dark:bg-white/[0.03] p-8",
+        "relative overflow-hidden rounded-xl border border-zinc-200/80 dark:border-white/5 bg-zinc-500/5 dark:bg-white/[0.02] p-8 transition-all duration-300 hover:border-zinc-300 dark:hover:border-white/10 hover:bg-zinc-500/10 dark:hover:bg-white/[0.03] hover:shadow-lg dark:hover:shadow-black/20",
         className
       )}
     >
-      <div
-        className="pointer-events-none absolute -inset-px transition duration-300"
-        style={{
-          opacity,
-          background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, var(--accent), transparent 40%)`,
-        }}
-      />
-      <div className="absolute inset-0 pointer-events-none" style={{ opacity: 0.1, background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, var(--accent), transparent 40%)` }} />
       {children}
     </div>
   );

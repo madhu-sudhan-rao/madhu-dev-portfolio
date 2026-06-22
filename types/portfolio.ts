@@ -21,16 +21,18 @@ export interface Metric {
   value: string;
 }
 
+export interface CTAButton {
+  label: string;
+  type: "scroll" | "download";
+  target: string;
+}
+
 export interface HeroConfig {
   title: string;
   roles: string[];
   description: string;
   metrics: Metric[];
-  ctaButtons: {
-    label: string;
-    href: string;
-    primary: boolean;
-  }[];
+  ctaButtons: CTAButton[];
 }
 
 export interface SocialLinks {
@@ -74,10 +76,12 @@ export interface Project {
   category: string;
   stack: string[];
   highlights: string[];
+  problem?: string;
+  solution?: string;
   metrics?: Metric[];
   impact?: string;
-  layout: "left" | "right";
-  previewComponent: ReactNode;
+  layout?: "left" | "right";
+  previewComponent?: ReactNode;
   githubUrl?: string;
   liveUrl?: string;
   slug?: string;
