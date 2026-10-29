@@ -41,6 +41,7 @@ export interface SocialLinks {
   instagram?: string;
   youtube?: string;
   twitter?: string;
+  substack?: string;
   portfolio: string;
 }
 

@@ -67,6 +67,7 @@ export const portfolioConfig: PortfolioConfig = {
     github: "https://github.com/madhu-sudhan-rao",
     linkedin: "https://www.linkedin.com/in/madhu-sudhana-rao/",
     youtube: "https://www.youtube.com/@madhu-sudhan-39",
+    substack: "https://substack.com/@madhuexplains",
     portfolio: "https://madhu.dev",
   },
   hero: {
@@ -155,7 +156,7 @@ export const portfolioConfig: PortfolioConfig = {
   experience: [
     {
       company: "Imaginnovate Tech Solutions",
-      role: "Frontend Web Developer",
+      role: "Fullstack Developer",
       location: "Visakhapatnam, India",
       duration: "May 2023 – Present",
       description: "Architected and delivered full UI of large-scale logistics SaaS applications.",
@@ -180,52 +181,6 @@ export const portfolioConfig: PortfolioConfig = {
         { name: "GitHub Actions", icon: <SiGithubactions />, color: "text-blue-500" },
         { name: "Docker", icon: <SiDocker />, color: "text-blue-400" },
         { name: "REST APIs", icon: <Globe size={14} />, color: "text-blue-400" }
-      ]
-    },
-    {
-      company: "Freelance Projects",
-      role: "Full Stack Developer",
-      location: "Remote",
-      duration: "2024 – Present",
-      description: "Designed and developed custom full-stack web applications for clients.",
-      highlights: [
-        "Designed and developed custom full-stack web applications for clients",
-        "Integrated real-time features using WebSockets and secure REST APIs",
-        "Configured scalable databases using PostgreSQL and MongoDB",
-        "Deployed services containerized with Docker and managed through automated pipelines"
-      ],
-      metrics: [],
-      stack: [
-        { name: "React", icon: <SiReact />, color: "text-blue-400" },
-        { name: "TypeScript", icon: <SiTypescript />, color: "text-blue-500" },
-        { name: "Node.js", icon: <SiNodedotjs />, color: "text-green-500" },
-        { name: "Spring Boot", icon: <SiSpringboot />, color: "text-green-600" },
-        { name: "PostgreSQL", icon: <SiPostgresql />, color: "text-blue-400" },
-        { name: "WebSockets", icon: <Activity size={14} />, color: "text-amber-550" },
-        { name: "GitHub Actions", icon: <SiGithubactions />, color: "text-blue-500" },
-        { name: "Docker", icon: <SiDocker />, color: "text-blue-400" },
-        { name: "REST APIs", icon: <Globe size={14} />, color: "text-blue-400" }
-      ]
-    },
-    {
-      company: "Internship",
-      role: "Backend Developer",
-      location: "Visakhapatnam",
-      duration: "2023",
-      description: "Designed database schemas and optimized complex SQL queries.",
-      highlights: [
-        "Designed database schemas and optimized complex SQL queries",
-        "Developed robust REST APIs using Node.js and Spring Boot",
-        "Participated in API testing, bug fixing, and server performance tuning"
-      ],
-      metrics: [],
-      stack: [
-        { name: "Node.js", icon: <SiNodedotjs />, color: "text-green-500" },
-        { name: "Spring Boot", icon: <SiSpringboot />, color: "text-green-600" },
-        { name: "PostgreSQL", icon: <SiPostgresql />, color: "text-blue-400" },
-        { name: "REST APIs", icon: <Globe size={14} />, color: "text-blue-400" },
-        { name: "Docker", icon: <SiDocker />, color: "text-blue-400" },
-        { name: "GitHub Actions", icon: <SiGithubactions />, color: "text-blue-500" }
       ]
     }
   ],

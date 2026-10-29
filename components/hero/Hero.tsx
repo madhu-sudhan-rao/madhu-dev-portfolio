@@ -3,6 +3,7 @@
 import React from "react";
 import { Mail, FileText } from "lucide-react";
 import { FaGithub, FaLinkedin, FaYoutube } from "react-icons/fa";
+import { SiSubstack } from "react-icons/si";
 import { portfolioConfig } from "@/config/portfolio.config";
 
 const { personal, social } = portfolioConfig;
@@ -93,6 +94,17 @@ export const Hero = () => {
             >
               <FaYoutube size={18} />
             </a>
+            {social.substack && (
+              <a 
+                href={social.substack} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="hover:text-foreground transition-colors"
+                aria-label="Substack"
+              >
+                <SiSubstack size={18} />
+              </a>
+            )}
             <a 
               href={`mailto:${personal.email}`} 
               className="hover:text-foreground transition-colors"
